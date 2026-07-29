@@ -50,7 +50,11 @@
     bell: '<svg viewBox="0 0 24 24" width="24" height="24"><path fill="currentColor" d="M12 22a2.5 2.5 0 0 0 2.45-2h-4.9A2.5 2.5 0 0 0 12 22Zm7-6-1.5-1.5V10a5.5 5.5 0 0 0-4-5.3V4a1.5 1.5 0 0 0-3 0v.7A5.5 5.5 0 0 0 6.5 10v4.5L5 16v1h14Z"/></svg>',
     spark: '<svg viewBox="0 0 24 24" width="24" height="24"><path fill="currentColor" d="M12 2l1.8 5.4a4 4 0 0 0 2.8 2.8L22 12l-5.4 1.8a4 4 0 0 0-2.8 2.8L12 22l-1.8-5.4a4 4 0 0 0-2.8-2.8L2 12l5.4-1.8a4 4 0 0 0 2.8-2.8Z"/></svg>',
     help: '<svg viewBox="0 0 24 24" width="24" height="24"><path fill="none" stroke="currentColor" stroke-width="2" d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Z"/><path fill="currentColor" d="M12 16.5a1 1 0 1 0 0 2 1 1 0 0 0 0-2Zm.2-9c-1.7 0-2.9 1-3.2 2.6l1.8.3c.1-.7.6-1.2 1.4-1.2.7 0 1.2.4 1.2 1 0 .6-.4.9-1 1.3-.8.5-1.3 1-1.3 2.2h1.8c0-.7.3-1 1-1.4.9-.6 1.5-1.2 1.5-2.3 0-1.5-1.2-2.5-3-2.5Z"/></svg>',
-    device: '<svg viewBox="0 0 24 24" width="24" height="24"><path fill="none" stroke="currentColor" stroke-width="2" d="M7 3h10a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Z"/></svg>'
+    device: '<svg viewBox="0 0 24 24" width="24" height="24"><path fill="none" stroke="currentColor" stroke-width="2" d="M7 3h10a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Z"/></svg>',
+    // современная минималистичная иконка «Заправки на карте»: капля топлива внутри метки на карте
+    fuel: '<svg viewBox="0 0 24 24" fill="none"><path d="M12 22c4.5-4.2 7-7.5 7-11a7 7 0 1 0-14 0c0 3.5 2.5 6.8 7 11Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 6.6c1.9 2.2 3 3.7 3 5.1a3 3 0 1 1-6 0c0-1.4 1.1-2.9 3-5.1Z" fill="currentColor"/></svg>',
+    percent: '<svg viewBox="0 0 24 24" fill="none"><path d="M6 18 18 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="7.5" cy="7.5" r="2.3" stroke="currentColor" stroke-width="2"/><circle cx="16.5" cy="16.5" r="2.3" stroke="currentColor" stroke-width="2"/></svg>',
+    grid: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg>'
   };
 
   var GRADS = [
@@ -116,13 +120,19 @@
     search: function () {
       topbar.style.display = "flex";
       var promo =
-        '<div class="promo-row">' +
-          '<div class="promo-card promo-fuel"><h4>Заправки на карте</h4><p>Где есть топливо</p><span class="promo-emoji">⛽</span></div>' +
-          '<div class="promo-stack">' +
-            '<div class="promo-mini"><div class="pm-txt"><h4>Отчёты</h4><p>История авто</p></div><span class="pm-emoji">✅</span></div>' +
-            '<div class="promo-mini"><div class="pm-txt"><h4>Бортжурнал</h4><p>Обсуждения</p></div><span class="pm-emoji">📗</span></div>' +
-          "</div>" +
-          '<div class="promo-card promo-ai"><h4>Авто.ру AI</h4><p>Поможет выбрать машину</p><span class="promo-emoji">✨</span></div>' +
+        '<div class="promo-grid">' +
+          '<button class="promo-card promo-fuel" data-promo="fuel">' +
+            '<span class="promo-ic-lg">' + ICONS.fuel + "</span>" +
+            "<span class=\"pm-txt\"><h4>Заправки на карте</h4><p>Где есть топливо</p></span>" +
+          "</button>" +
+          '<button class="promo-mini" data-promo="credit">' +
+            "<span class=\"pm-txt\"><h4>Кредиты</h4><p>Выгодные ставки</p></span>" +
+            '<span class="pm-ic credit">' + ICONS.percent + "</span>" +
+          "</button>" +
+          '<button class="promo-mini" data-promo="services">' +
+            "<span class=\"pm-txt\"><h4>Сервисы</h4><p>Все сервисы</p></span>" +
+            '<span class="pm-ic services">' + ICONS.grid + "</span>" +
+          "</button>" +
         "</div>";
       var brand = '<div class="brand-logo">auto.ru</div>';
       var searchBox =
@@ -363,6 +373,14 @@
     if (e.target.closest("[data-logout]")) { API.logout(); syncAccount(); toast("Вы вышли"); go(current); return; }
     var gotab = e.target.closest("[data-gotab]");
     if (gotab) { go(gotab.getAttribute("data-gotab")); return; }
+    var promoBtn = e.target.closest("[data-promo]");
+    if (promoBtn) {
+      var kind = promoBtn.getAttribute("data-promo");
+      if (kind === "services") { go("services"); }
+      else if (kind === "credit") { toast("Кредиты — скоро"); }
+      else { toast("Заправки на карте — скоро"); }
+      return;
+    }
     if (e.target.closest("#openSearch")) { toast("Поиск скоро будет доступен"); return; }
     var setBtn = e.target.closest("[data-setting]");
     if (setBtn) { toast(setBtn.textContent.trim()); return; }

@@ -137,50 +137,58 @@ img { display: block; max-width: 100%; }
 .tab-sell .sell-plus svg { width: 26px; height: 26px; }
 
 /* ---------- Search screen ---------- */
-.promo-row {
-  display: flex;
+.promo-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-auto-rows: 1fr;
   gap: 10px;
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  padding: 4px 0 6px;
-  margin: 0 -16px 8px;
-  padding-left: 16px;
-  padding-right: 16px;
-  -ms-overflow-style: none;
-  scrollbar-width: none;
+  margin: 4px 0 8px;
 }
-.promo-row::-webkit-scrollbar { display: none; }
-.promo-card {
-  scroll-snap-align: start;
-  flex-shrink: 0;
+.promo-card, .promo-mini {
+  text-align: left;
   border-radius: var(--radius);
-  padding: 16px;
   position: relative;
   overflow: hidden;
-  min-height: 96px;
   display: flex;
-  flex-direction: column;
-  justify-content: flex-start;
+  transition: transform .12s ease, filter .12s ease;
 }
-.promo-card h4 { margin: 0 0 2px; font-size: 17px; font-weight: 700; }
-.promo-card p { margin: 0; font-size: 13px; color: var(--text-2); }
-.promo-card .promo-emoji { position: absolute; right: 10px; bottom: 8px; font-size: 34px; }
-.promo-fuel { width: 210px; background: linear-gradient(135deg,#243b34,#1b2a26); }
-.promo-stack { width: 200px; display: flex; flex-direction: column; gap: 10px; min-height: 96px; padding: 0; background: none; }
+.promo-card:active, .promo-mini:active { transform: scale(.98); filter: brightness(1.08); }
+/* big left card */
+.promo-fuel {
+  grid-row: span 2;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 16px;
+  min-height: 168px;
+  background: linear-gradient(150deg,#1f4a3a 0%,#183a30 55%,#14312a 100%);
+}
+.promo-fuel h4 { margin: 0 0 3px; font-size: 18px; font-weight: 700; color: #fff; }
+.promo-fuel p { margin: 0; font-size: 13px; color: rgba(255,255,255,.65); }
+.promo-ic-lg {
+  width: 52px; height: 52px; border-radius: 15px;
+  background: rgba(255,255,255,.10);
+  display: grid; place-items: center;
+  align-self: flex-start;
+}
+.promo-ic-lg svg { width: 30px; height: 30px; color: #4be08a; }
+/* right mini cards */
 .promo-mini {
   background: var(--card);
-  border-radius: 14px;
-  padding: 12px 14px;
-  display: flex;
+  padding: 14px 16px;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
-  flex: 1;
+  gap: 10px;
 }
-.promo-mini .pm-txt h4 { font-size: 15px; }
-.promo-mini .pm-txt p { font-size: 12px; }
-.promo-mini .pm-emoji { font-size: 26px; }
-.promo-ai { width: 200px; background: linear-gradient(135deg,#4b2b8f,#6a3de8); }
+.promo-mini .pm-txt h4 { margin: 0 0 2px; font-size: 16px; font-weight: 700; }
+.promo-mini .pm-txt p { margin: 0; font-size: 12px; color: var(--text-2); }
+.pm-ic {
+  width: 40px; height: 40px; border-radius: 12px;
+  background: var(--card-3);
+  display: grid; place-items: center; flex-shrink: 0; color: var(--text);
+}
+.pm-ic svg { width: 22px; height: 22px; }
+.pm-ic.credit { color: #ff5a5a; }
+.pm-ic.services { color: #7aa2ff; }
 
 .brand-logo {
   text-align: center;
