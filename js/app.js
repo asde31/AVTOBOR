@@ -49,13 +49,22 @@
   };
 
   // ---- Card render ----
+  var GRADS = [
+    "linear-gradient(135deg,#3a4a5a,#20262e)",
+    "linear-gradient(135deg,#4a3a3a,#2a2020)",
+    "linear-gradient(135deg,#3a4a3a,#202a22)",
+    "linear-gradient(135deg,#453a55,#241f2e)",
+    "linear-gradient(135deg,#554a3a,#2e2820)",
+    "linear-gradient(135deg,#3a5555,#1f2e2e)"
+  ];
   function carCardHTML(c) {
     var favCls = isFav(c.id) ? "car-fav on" : "car-fav";
     var favIcon = isFav(c.id) ? ICONS.heart : ICONS.heartO;
+    var grad = GRADS[(c.id - 1) % GRADS.length];
     return (
       '<div class="car-card" data-car="' + c.id + '">' +
-        '<div class="car-photo">' +
-          '<img loading="lazy" src="' + c.img + '" alt="' + c.name + '">' +
+        '<div class="car-photo" style="background:' + grad + '">' +
+          '<img loading="lazy" src="' + c.img + '" alt="" onerror="this.style.display=\'none\'">' +
           (c.isNew ? '<span class="car-badge">Новый</span>' : "") +
           '<button class="' + favCls + '" data-fav="' + c.id + '">' + favIcon + "</button>" +
         "</div>" +
