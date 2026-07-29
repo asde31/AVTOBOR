@@ -76,20 +76,13 @@ window.PROMO = [
 
 // Сервисы
 window.SERVICES = [
-  { key: "bortjournal", type: "big", title: "Бортжурнал", sub: "Отзывы и обсуждения", art: "📗" },
-  { key: "ocenka", type: "tile", label: "Оценка", ic: "🧮" },
+  { key: "garage", type: "big", title: "Гараж", sub: "Обслуживание и скидки", art: "🚗" },
   { key: "zapravki", type: "tile", label: "Заправки", ic: "⛽" },
-  { key: "otchety", type: "tile", label: "Отчёты", ic: "✅" },
-  { key: "podbor", type: "tile", label: "Подбор", ic: "🔑" },
-  { key: "catalog", type: "pill", label: "Каталог", ic: "📂" },
   { key: "credit", type: "tile", label: "Кредиты", ic: "％" },
   { key: "insurance", type: "tile", label: "Страховки", ic: "🛡️" },
   { key: "electro", type: "tile", label: "Электро", ic: "⚡" },
   { key: "china", type: "tile", label: "Китайские", ic: "🐉" },
   { key: "wallet", type: "pill", label: "Кошелёк", ic: "₽" },
-  { key: "ai", type: "tile", label: "Авто.ру AI", ic: "✨" },
-  { key: "magazine", type: "tile", label: "Журнал", ic: "Ж" },
-  { key: "garage", type: "big", title: "Гараж", sub: "Обслуживание и скидки", art: "🚗" },
   { key: "pdd", type: "tile", label: "Экзамен ПДД", ic: "🐶" }
 ];
 
